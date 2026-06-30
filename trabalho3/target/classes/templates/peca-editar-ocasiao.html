@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Editar Ocasiões</title>
+  <link rel="stylesheet" th:href="@{/bootstrap-5.1.3-dist/css/bootstrap.min.css}">
+  <script th:src="@{/jquery-3.6.0-dist/js/jquery-3.6.0.min.js}"></script>
+  <script th:src="@{/bootstrap-5.1.3-dist/js/bootstrap.min.js}"></script>
+  <style>
+    .mensagem { color: red; }
+  </style>
+</head>
+<body>
+  <div th:insert="fragments/nav :: nav"></div>
+
+  <div class="container">
+    <div class="row">
+      <div class="col">
+        <h2>Editar Ocasiões da Peça</h2>
+
+        <!-- Item 9: página carregada pelo método do item 8 -->
+        <form action="#" th:action="@{/peca/editarOcasiao/{id} (id=${peca.id})}"
+              th:object="${peca}" method="post">
+
+          <!-- Dados da peça (somente leitura) -->
+          <div class="row mb-3">
+            <label class="col-sm-2 col-form-label">Nome</label>
+            <div class="col-sm-4">
+              <input class="form-control" type="text" disabled="disabled" th:field="*{nome}">
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <label class="col-sm-2 col-form-label">Marca</label>
+            <div class="col-sm-4">
+              <input class="form-control" type="text" disabled="disabled" th:field="*{marca}">
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <label class="col-sm-2 col-form-label">Tamanho</label>
+            <div class="col-sm-4">
+              <input class="form-control" type="text" disabled="disabled" th:field="*{tamanho}">
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <label class="col-sm-2 col-form-label">Cor</label>
+            <div class="col-sm-4">
+              <input class="form-control" type="text" disabled="disabled" th:field="*{cor}">
+            </div>
+          </div>
+
+          <!-- Item 9: checkboxes das ocasiões, com CASUAL marcado por padrão (item 7) -->
+          <div class="row mb-3">
+            <label class="col-sm-2 col-form-label">Ocasiões</label>
+            <div class="col-sm-4">
+
+              <th:block th:each="oc : ${listaOcasioes}">
+
+                <!-- Ocasião já associada à peça: aparece marcada (checked) -->
+                <div th:if="${#lists.contains(peca.ocasioes, oc)}" class="form-check">
+                  <input class="form-check-input" type="checkbox" name="ocs"
+                         th:value="${oc.id}" checked>
+                  <label class="form-check-label" th:text="${oc.ocasiao}"></label>
+                </div>
+
+                <!-- Ocasião não associada: aparece desmarcada -->
+                <div th:unless="${#lists.contains(peca.ocasioes, oc)}" class="form-check">
+                  <input class="form-check-input" type="checkbox" name="ocs"
+                         th:value="${oc.id}">
+                  <label class="form-check-label" th:text="${oc.ocasiao}"></label>
+                </div>
+
+              </th:block>
+
+              <!-- Mensagem de erro se nenhuma ocasião selecionada -->
+              <div class="col-sm-5">
+                <span class="mensagem" th:if="${mensagem}" th:text="${mensagem}"></span>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Item 10: botão salvar envia para o método AtribuirOcasiao -->
+          <input class="btn btn-primary" type="submit" value="Salvar Ocasiões">
+          <a class="btn btn-secondary" th:href="@{/peca/listar}">Voltar</a>
+
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
